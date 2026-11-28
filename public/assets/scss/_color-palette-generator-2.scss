@@ -1,0 +1,112 @@
+@use "sass:map";
+
+// using scss only -
+// hue value as input -
+// generate shades of a given color code -
+// output scss -
+// output 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950 -
+// permit n number of hues to be input -
+// add color name -
+// optional override for saturation or lightness for a given hue
+
+// 1. Define your base lightness and saturation scales (50 to 950)
+// Lightness descends from very bright (97%) to near-black (10%)
+$default-lightness: (
+  50: 97%,
+  100: 94%,
+  200: 86%,
+  300: 77%,
+  400: 66%,
+  500: 55%,
+  600: 45%,
+  700: 35%,
+  800: 25%,
+  900: 17%,
+  950: 10%
+);
+
+// Optional default saturation curve (desaturates slightly at extreme ends for natural look)
+$default-saturation: (
+  50: 85%,
+  100: 88%,
+  200: 90%,
+  300: 92%,
+  400: 95%,
+  500: 95%,
+  600: 90%,
+  700: 85%,
+  800: 80%,
+  900: 75%,
+  950: 70%
+);
+
+// 2. Define N number of colors
+// Required: 'hue' (0-360)
+// Optional: 'saturation' (single value or map) and 'lightness' (map) overrides
+$palettes: (
+  "ocean": (
+    hue: 210
+  ),
+  "emerald": (
+    hue: 150,
+    saturation: 75% // Overrides all shades to a flat 75% saturation
+  ),
+  "amber": (
+    hue: 38,
+    // Overrides specific shades only; merges with defaults
+    lightness: (
+      500: 50%,
+      600: 42%
+    )
+  ),
+  "slate": (
+    hue: 215,
+    saturation: (
+      50: 20%,
+      100: 20%,
+      200: 18%,
+      300: 16%,
+      400: 15%,
+      500: 14%,
+      600: 14%,
+      700: 15%,
+      800: 16%,
+      900: 18%,
+      950: 20%
+    )
+  )
+);
+
+// 3. Helper function to resolve values with optional overrides
+@function get-scale-value($shade, $override, $defaults) {
+  // If no override exists, use default map
+  @if $override == null {
+    @return map.get($defaults, $shade);
+  }
+  // If override is a single percentage/number, apply it to all shades
+  @if type-of($override) == "number" {
+    @return $override;
+  }
+  // If override is a map, check if the specific shade is overridden, else fallback to default
+  @if type-of($override) == "map" and map.has-key($override, $shade) {
+    @return map.get($override, $shade);
+  }
+  @return map.get($defaults, $shade);
+}
+
+// 4. Generate CSS Custom Properties (or SCSS variables/classes)
+:root {
+  @each $name, $config in $palettes {
+    $hue: map.get($config, "hue");
+    $sat-override: map.get($config, "saturation");
+    $light-override: map.get($config, "lightness");
+
+    @each $shade, $default-l in $default-lightness {
+      $s: get-scale-value($shade, $sat-override, $default-saturation);
+      $l: get-scale-value($shade, $light-override, $default-lightness);
+
+      // Outputs CSS variables: --color-ocean-50: hsl(210, 85%, 97%);
+      --prb-2-color-#{$name}-#{$shade}: #{hsl($hue, $s, $l)};
+    }
+  }
+}

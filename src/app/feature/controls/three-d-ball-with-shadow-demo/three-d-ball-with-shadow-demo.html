@@ -1,0 +1,109 @@
+<jelly-container>
+  <details>
+    <summary>AI Prompts</summary>
+    Here are the prompts (in the order that I used them) used to generate the Three-D-Ball control:
+    <ul>
+      <li>angular 22</li>
+      <li>create 3-d ball using typescript</li>
+      <li>input is base color to be used to define what color the ball is</li>
+      <li>add size property</li>
+      <li>when size is changed, the color is gone</li>
+      <li>add drop shadow</li>
+      <li>add shadow height</li>
+      <li>variable --ball-size and --shadow-height are unknown</li>
+      <li>make the ball bounce</li>
+    </ul>
+  </details>
+  <card-container>
+    <card-header>3-D Ball With Shadow</card-header>
+    <card-body>
+      <div class="split-block">
+        <div>
+          <html-tag>&lt;</html-tag>
+          <user-tag>three-d-ball-with-shadow</user-tag>
+          <indent-1>
+            <html-attribute>[baseColor]</html-attribute><prb-string>="'{{ ballColor }}'"</prb-string>
+          </indent-1>
+          <indent-1>
+            <html-attribute>[size]</html-attribute><prb-string>="'{{ selectedSize() }}'"</prb-string>
+          </indent-1>
+          <indent-1>
+            <html-attribute>[shadowHeight]</html-attribute><prb-string>="'{{ selectedHeight() }}'"</prb-string>
+          </indent-1>
+          <indent-1>
+            <html-attribute>[bounce]</html-attribute><prb-string>="'{{ bounceState }}'"</prb-string>
+          </indent-1>
+          <indent-1>
+            <html-attribute>[bounceHeight]</html-attribute><prb-string>="'{{ selectedBounceHeight() }}'"</prb-string>
+          </indent-1>
+          <indent-1>
+            <html-attribute>[bounceDuration]</html-attribute><prb-string>="'{{ selectedDuration() }}'"</prb-string>
+          </indent-1>
+          <div>
+            <html-tag>/&gt;</html-tag>
+          </div>
+        </div>
+        <div>
+          <div class="prompt-line">
+            <slide-switch
+              [(checked)]="bounceState"
+              [label]="'Bounce'" />
+          </div>
+
+          <div class="prompt-line">
+            Bounce Height
+            <radio-group
+              [options]="bounceHeightOptions"
+              [name]="'bounceHeightOption'"
+              [orientation]="'horizontal'"
+              [(ngModel)]="selectedBounceHeight" />
+          </div>
+
+          <div class="prompt-line">
+            Bounce Duration
+            <radio-group
+              [options]="bounceDurationOptions"
+              [name]="'bounceDurationOption'"
+              [orientation]="'horizontal'"
+              [(ngModel)]="selectedDuration" />
+          </div>
+
+          <div class="prompt-line">
+            Size
+            <radio-group
+              [options]="sizeOptions"
+              [name]="'sizeOption'"
+              [orientation]="'horizontal'"
+              [(ngModel)]="selectedSize" />
+          </div>
+
+          <div class="prompt-line">
+            Color
+            <radio-group
+              [options]="colorOptions"
+              [name]="'colorOption'"
+              [orientation]="'horizontal'"
+              [(ngModel)]="ballColor" />
+          </div>
+
+          <div class="prompt-line">
+            Height
+            <radio-group
+              [options]="heightOptions"
+              [name]="'heightOption'"
+              [orientation]="'horizontal'"
+              [(ngModel)]="selectedHeight" />
+          </div>
+        </div>
+      </div>
+    </card-body>
+  </card-container>
+  <three-d-ball-with-shadow
+    [baseColor]="ballColor"
+    [size]="selectedSize()"
+    [shadowHeight]="selectedHeight()"
+    [bounce]="bounceState"
+    [bounceHeight]="selectedBounceHeight()"
+    [bounceDuration]="selectedDuration()"
+  />
+</jelly-container>

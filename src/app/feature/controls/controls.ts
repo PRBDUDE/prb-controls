@@ -9,6 +9,7 @@ import { CalendarDemo } from './calendar-demo/calendar-demo';
 import { LightChaserDemo } from './light-chaser-demo/light-chaser-demo';
 import { CalendarWithBlockingDemo } from './calendar-with-blocking-demo/calendar-with-blocking-demo';
 import { ThreeDBallDemo } from './three-d-ball-demo/three-d-ball-demo';
+import { ThreeDBallWithShadowDemo } from './three-d-ball-with-shadow-demo/three-d-ball-with-shadow-demo';
 
 @Component({
   imports: [
@@ -22,6 +23,7 @@ import { ThreeDBallDemo } from './three-d-ball-demo/three-d-ball-demo';
     LightChaserDemo,
     CalendarWithBlockingDemo,
     ThreeDBallDemo,
+    ThreeDBallWithShadowDemo,
   ],
   selector: 'prb-controls',
   styleUrl: './controls.scss',
