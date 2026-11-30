@@ -6,14 +6,14 @@ import { Component, input, model } from '@angular/core';
   template: `
     <div
       class="scene"
-      [style.--ball-color]="baseColor()"
-      [style.--ball-size]="size() + 'px'"
-      [style.--shadow-height]="shadowHeight() + 'px'"
-      [style.--bounce-height]="bounceHeight() + 'px'"
-      [style.--bounce-duration]="bounceDuration() + 's'"
+      [style.--ball-color]="this.baseColor()"
+      [style.--ball-size]="this.size() + 'px'"
+      [style.--shadow-height]="this.shadowHeight() + 'px'"
+      [style.--bounce-height]="this.bounceHeight() + 'px'"
+      [style.--bounce-duration]="this.bounceDuration() + 's'"
     >
-      <div class="ball" [class.bouncing]="bounce()"></div>
-      <div class="shadow" [class.bouncing]="bounce()"></div>
+      <div class="ball" [class.bouncing]="this.bounce()"></div>
+      <div class="shadow" [class.bouncing]="this.bounce()"></div>
     </div>
   `,
   styles: [
