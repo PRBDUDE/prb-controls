@@ -33,7 +33,7 @@ export class ThreeDBallWithShadowDemo {
   protected selectedHeight = model<number>(0);
   protected bounceState = true;
   protected selectedBounceHeight = model<number>(175);
-  protected selectedDuration = model<number>(1);
+  protected selectedDuration = model<number>(0.75);
 
   sizeOptions: RadioOption[] = [
     { label: '40', value: 40 },
