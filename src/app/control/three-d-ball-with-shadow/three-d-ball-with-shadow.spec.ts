@@ -32,7 +32,7 @@ describe('ThreeDBallWithShadow', () => {
     expect(component.shadowHeight()).toBe(24);
     expect(component.bounce()).toBe(true);
     expect(component.bounceHeight()).toBe(48);
-    expect(component.bounceDuration()).toBe(0.8);
+    expect(component.bounceDuration()).toBe(0.75);
   });
 
   it('should render .scene, .ball, and .shadow elements', () => {
@@ -46,7 +46,7 @@ describe('ThreeDBallWithShadow', () => {
     expect(sceneEl.style.getPropertyValue('--ball-size')).toBe('120px');
     expect(sceneEl.style.getPropertyValue('--shadow-height')).toBe('24px');
     expect(sceneEl.style.getPropertyValue('--bounce-height')).toBe('48px');
-    expect(sceneEl.style.getPropertyValue('--bounce-duration')).toBe('0.8s');
+    expect(sceneEl.style.getPropertyValue('--bounce-duration')).toBe('0.75s');
   });
 
   it('should update CSS custom properties when signal inputs and models change', () => {
