@@ -108,7 +108,7 @@ summary {
   gap: 2em;
 
   >div {
-    width: 45%;
+    width: max(48%, 420px);
   }
 
   p:first-child {
