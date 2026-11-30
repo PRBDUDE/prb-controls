@@ -23,7 +23,7 @@ import { Component, input, model } from '@angular/core';
         --ball-size: 120px;
         --shadow-height: 24px;
         --bounce-height: 48px;
-        --bounce-duration: 0.8s;
+        --bounce-duration: 0.75s;
         display: inline-block;
       }
 
@@ -55,7 +55,7 @@ import { Component, input, model } from '@angular/core';
       }
 
       .ball.bouncing {
-        animation: ball-bounce var(--bounce-duration, 0.8s) cubic-bezier(0.33, 0, 0.66, 1) infinite;
+        animation: ball-bounce var(--bounce-duration, 0.75s) cubic-bezier(0.33, 0, 0.66, 1) infinite;
       }
 
       .shadow {
@@ -76,7 +76,7 @@ import { Component, input, model } from '@angular/core';
       }
 
       .shadow.bouncing {
-        animation: shadow-bounce var(--bounce-duration, 0.8s) cubic-bezier(0.33, 0, 0.66, 1)
+        animation: shadow-bounce var(--bounce-duration, 0.75s) cubic-bezier(0.33, 0, 0.66, 1)
           infinite;
       }
 
@@ -116,5 +116,5 @@ export class ThreeDBallWithShadow {
   shadowHeight = model<number>(24);
   bounce = input<boolean>(true);
   bounceHeight = model<number>(48);
-  bounceDuration = model<number>(0.8);
+  bounceDuration = model<number>(0.75);
 }
