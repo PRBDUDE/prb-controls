@@ -28,7 +28,7 @@ import { SlideSwitch } from '@control/slide-switch';
   templateUrl: './three-d-ball-with-shadow-demo.html',
 })
 export class ThreeDBallWithShadowDemo {
-  protected ballColor = '#3b82f6';
+  protected ballColor = model<string>('#3b82f6');
   protected selectedSize = model<number>(70);
   protected selectedHeight = model<number>(0);
   protected bounceState = true;
@@ -81,9 +81,5 @@ export class ThreeDBallWithShadowDemo {
     { label: '0.5', value: 0.5 },
     { label: '0.75', value: 0.75 },
     { label: '1', value: 1 },
-    { label: '1.25', value: 1.25 },
-    { label: '1.5', value: 1.5 },
-    { label: '1.75', value: 1.75 },
-    { label: '2', value: 2 },
   ];
 }

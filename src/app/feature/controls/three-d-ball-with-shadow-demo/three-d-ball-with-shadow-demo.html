@@ -22,7 +22,7 @@
           <html-tag>&lt;</html-tag>
           <user-tag>three-d-ball-with-shadow</user-tag>
           <indent-1>
-            <html-attribute>[baseColor]</html-attribute><prb-string>="'{{ ballColor }}'"</prb-string>
+            <html-attribute>[baseColor]</html-attribute><prb-string>="'{{ ballColor() }}'"</prb-string>
           </indent-1>
           <indent-1>
             <html-attribute>[size]</html-attribute><prb-string>="'{{ selectedSize() }}'"</prb-string>
@@ -51,7 +51,7 @@
           </div>
 
           <div class="prompt-line">
-            Bounce Height
+            Bounce&nbsp;Height
             <radio-group
               [options]="bounceHeightOptions"
               [name]="'bounceHeightOption'"
@@ -60,7 +60,7 @@
           </div>
 
           <div class="prompt-line">
-            Bounce Duration
+            Bounce&nbsp;Duration
             <radio-group
               [options]="bounceDurationOptions"
               [name]="'bounceDurationOption'"
@@ -69,7 +69,7 @@
           </div>
 
           <div class="prompt-line">
-            Size
+            Ball&nbsp;Size
             <radio-group
               [options]="sizeOptions"
               [name]="'sizeOption'"
@@ -78,7 +78,7 @@
           </div>
 
           <div class="prompt-line">
-            Color
+            Ball&nbsp;Color
             <radio-group
               [options]="colorOptions"
               [name]="'colorOption'"
@@ -87,7 +87,7 @@
           </div>
 
           <div class="prompt-line">
-            Height
+            Shadow&nbsp;Height
             <radio-group
               [options]="heightOptions"
               [name]="'heightOption'"
@@ -99,7 +99,7 @@
     </card-body>
   </card-container>
   <three-d-ball-with-shadow
-    [baseColor]="ballColor"
+    [baseColor]="ballColor()"
     [size]="selectedSize()"
     [shadowHeight]="selectedHeight()"
     [bounce]="bounceState"

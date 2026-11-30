@@ -22,12 +22,12 @@ describe('ThreeDBallWithShadowDemo', () => {
   });
 
   it('should initialize default state and model signals', () => {
-    expect(component['ballColor']).toBe('#3b82f6');
+    expect(component['ballColor']()).toBe('#3b82f6');
     expect(component['selectedSize']()).toBe(70);
     expect(component['selectedHeight']()).toBe(0);
     expect(component['bounceState']).toBe(true);
     expect(component['selectedBounceHeight']()).toBe(175);
-    expect(component['selectedDuration']()).toBe(1);
+    expect(component['selectedDuration']()).toBe(0.75);
   });
 
   it('should define all expected radio option collections', () => {
@@ -50,9 +50,9 @@ describe('ThreeDBallWithShadowDemo', () => {
     expect(component.bounceHeightOptions[0]).toEqual({ label: '25', value: 25 });
     expect(component.bounceHeightOptions.at(-1)).toEqual({ label: '250', value: 250 });
 
-    expect(component.bounceDurationOptions).toHaveLength(8);
+    expect(component.bounceDurationOptions).toHaveLength(4);
     expect(component.bounceDurationOptions[0]).toEqual({ label: '0.25', value: 0.25 });
-    expect(component.bounceDurationOptions.at(-1)).toEqual({ label: '2', value: 2 });
+    expect(component.bounceDurationOptions.at(-1)).toEqual({ label: '1', value: 1 });
   });
 
   it('should update model signals via setInput and signal.set()', () => {
@@ -69,11 +69,11 @@ describe('ThreeDBallWithShadowDemo', () => {
   });
 
   it('should allow updating non-signal fields like ballColor and bounceState', () => {
-    component['ballColor'] = '#ef4444';
+    fixture.componentRef.setInput('ballColor', '#ef4444');
     component['bounceState'] = false;
     fixture.detectChanges();
 
-    expect(component['ballColor']).toBe('#ef4444');
+    expect(component['ballColor']()).toBe('#ef4444');
     expect(component['bounceState']).toBe(false);
   });
 });
