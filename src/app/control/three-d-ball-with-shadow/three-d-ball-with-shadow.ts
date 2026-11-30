@@ -111,10 +111,10 @@ import { Component, input, model } from '@angular/core';
   ],
 })
 export class ThreeDBallWithShadow {
-  baseColor = input<string>('#3b82f6');
-  size = input<number>(120);
+  baseColor = model<string>('#3b82f6');
+  size = model<number>(120);
   shadowHeight = model<number>(24);
-  bounce = input<boolean>(true);
+  bounce = model<boolean>(true);
   bounceHeight = model<number>(48);
   bounceDuration = model<number>(0.75);
 }
