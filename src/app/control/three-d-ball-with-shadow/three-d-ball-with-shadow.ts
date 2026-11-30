@@ -1,4 +1,4 @@
-import { Component, input, model } from '@angular/core';
+import { Component, model } from '@angular/core';
 
 @Component({
   selector: 'three-d-ball-with-shadow',
