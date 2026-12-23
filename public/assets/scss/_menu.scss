@@ -17,6 +17,10 @@
     margin-inline-end: 10px;
     font-size: 10pt;
 
+    [role='menu'] {
+      cursor: pointer;
+    }
+
     a {
       padding: 3px 10px;
       text-decoration: none;

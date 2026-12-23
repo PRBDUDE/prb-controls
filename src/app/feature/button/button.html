@@ -15,22 +15,34 @@
 <div class="page-menu">
   <nav>
     <li>
-      <a href="/button#aboutButton" aria-label="About">
+      <a [class.active-link]="activeSection() === 'aboutButton'"
+         (click)="selectSection('aboutButton')"
+         role="menu"
+         aria-label="About">
         About
       </a>
     </li>
     <li>
-      <a href="/button#buttonPrimary" aria-label="Primary">
+      <a [class.active-link]="activeSection() === 'buttonPrimary'"
+         (click)="selectSection('buttonPrimary')"
+         role="menu"
+         aria-label="Primary">
         Primary
       </a>
     </li>
     <li>
-      <a href="/button#buttonSecondary" aria-label="Secondary">
+      <a [class.active-link]="activeSection() === 'buttonSecondary'"
+         (click)="selectSection('buttonSecondary')"
+         role="menu"
+         aria-label="Secondary">
         Secondary
       </a>
     </li>
     <li>
-      <a href="/button#buttonTertiary" aria-label="Tertiary">
+      <a [class.active-link]="activeSection() === 'buttonTertiary'"
+         (click)="selectSection('buttonTertiary')"
+         role="menu"
+         aria-label="Tertiary">
         Tertiary
       </a>
     </li>
