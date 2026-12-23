@@ -38,47 +38,74 @@
 <div class="page-menu">
   <nav>
     <li>
-      <a href="/controls#aiGenerated" aria-label="AI Generated">
+      <a [class.active-link]="activeSection() === 'aiGenerated'"
+         (click)="selectSection('aiGenerated')"
+         role="menu"
+         aria-label="AI Generated">
         AI Generated
       </a>
     </li>
     <li>
-      <a href="/controls#calendar" aria-label="Calendar">
+      <a [class.active-link]="activeSection() === 'calendar'"
+         (click)="selectSection('calendar')"
+         role="menu"
+         aria-label="Calendar">
         Calendar
       </a>
     </li>
     <li>
-      <a href="/controls#calendarWithBlocking" aria-label="Calendar With Blocking">
+      <a [class.active-link]="activeSection() === 'calendarWithBlocking'"
+         (click)="selectSection('calendarWithBlocking')"
+         role="menu"
+         aria-label="Calendar With Blocking">
         Calendar With Blocking
       </a>
     </li>
     <li>
-      <a href="/controls#lightChaser" aria-label="Light Chaser">
+      <a [class.active-link]="activeSection() === 'lightChaser'"
+         (click)="selectSection('lightChaser')"
+         role="menu"
+         aria-label="Light Chaser">
         Light Chaser
       </a>
     </li>
     <li>
-      <a href="/controls#painScale" aria-label="Pain Scale">
+      <a [class.active-link]="activeSection() === 'painScale'"
+         (click)="selectSection('painScale')"
+         role="menu"
+         aria-label="Pain Scale">
         Pain Scale
       </a>
     </li>
     <li>
-      <a href="/controls#radioGroup" aria-label="Radio Group">
+      <a [class.active-link]="activeSection() === 'radioGroup'"
+         (click)="selectSection('radioGroup')"
+         role="menu"
+         aria-label="Radio Group">
         Radio Group
       </a>
     </li>
     <li>
-      <a href="/controls#slideSwitch" aria-label="Slide Switch">
+      <a [class.active-link]="activeSection() === 'slideSwitch'"
+         (click)="selectSection('slideSwitch')"
+         role="menu"
+         aria-label="Slide Switch">
         Slide Switch
       </a>
     </li>
     <li>
-      <a href="/controls#starRating" aria-label="Star Rating">
+      <a [class.active-link]="activeSection() === 'starRating'"
+         (click)="selectSection('starRating')"
+         role="menu"
+         aria-label="Star Rating">
         Star Rating
       </a>
     </li>
     <li>
-      <a href="/controls#threeDBall" aria-label="Three-D Ball">
+      <a [class.active-link]="activeSection() === 'threeDBall'"
+         (click)="selectSection('threeDBall')"
+         role="menu"
+         aria-label="Three-D Ball">
         Three-D Ball
       </a>
     </li>

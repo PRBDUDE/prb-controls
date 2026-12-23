@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Section } from '@core/section';
 import { StarRatingDemo } from './star-rating-demo/star-rating-demo';
 import { PainScaleDemo } from './pain-scale-demo/pain-scale-demo';
@@ -27,4 +27,12 @@ import { ThreeDBallWithShadowDemo } from './three-d-ball-with-shadow-demo/three-
   styleUrl: './controls.scss',
   templateUrl: './controls.html',
 })
-export class Controls {}
+export class Controls {
+  activeSection = signal<string>('aiGenerated');
+
+  selectSection(section: string) {
+    this.activeSection.set(section);
+    const el = document.getElementById(section);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
