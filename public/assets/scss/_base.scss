@@ -1,5 +1,6 @@
 @forward "color-palette-generator";
 @forward "color";
+@forward "card";
 @forward "list";
 @forward "header";
 @forward "menu";
@@ -105,10 +106,10 @@ summary {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
-  gap: 2em;
+  gap: 0.5em;
 
   >div {
-    width: max(48%, 420px);
+    width: 48%;
   }
 
   p:first-child {

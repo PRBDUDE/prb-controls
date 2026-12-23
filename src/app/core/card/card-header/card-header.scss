@@ -2,8 +2,8 @@
   display: block;
   background-color: var(--color-card-background);
   color: var(--color-card-text);
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  border-top-left-radius: var(--card-border-radius);
+  border-top-right-radius: var(--card-border-radius);
   border-bottom: 2px solid var(--color-card-border);
-  padding: 10px;
+  padding: var(--card-header-padding);
 }

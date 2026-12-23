@@ -2,7 +2,7 @@
   display: block;
   background-color: var(--color-card-background);
   color: var(--color-card-text);
-  border-bottom-left-radius: 10px;
-  border-bottom-right-radius: 10px;
-  padding: 10px;
+  border-bottom-left-radius: var(--card-border-radius);
+  border-bottom-right-radius: var(--card-border-radius);
+  padding: var(--card-body-padding);
 }
