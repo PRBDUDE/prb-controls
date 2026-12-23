@@ -1,13 +1,22 @@
 <nav>
   <menu>
     <li>
-      <a routerLink="/button" aria-label="Button" routerLinkActive="active-link">Button</a>
+      <a [routerLink]="['/button']" aria-label="Button" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Button
+      </a>
     </li>
     <li>
-      <a routerLink="/color" aria-label="Color" routerLinkActive="active-link">Color</a>
+      <a [routerLink]="['/color']" aria-label="Color" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Color
+      </a>
     </li>
     <li>
-      <a routerLink="/controls" aria-label="Controls" routerLinkActive="active-link">Controls</a>
+      <a [routerLink]="['/controls']" aria-label="Controls" routerLinkActive="active-link"
+         [routerLinkActiveOptions]="{ exact: true }">
+        Controls
+      </a>
     </li>
   </menu>
 </nav>
