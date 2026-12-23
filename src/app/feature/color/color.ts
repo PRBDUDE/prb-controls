@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { Section } from '@core/section';
 import { Primary } from './primary/primary';
 import { Secondary } from './secondary/secondary';
@@ -12,4 +12,12 @@ import { SurfacePalette } from './surface-palette/surface-palette';
   styleUrl: './color.scss',
   templateUrl: './color.html',
 })
-export class Color {}
+export class Color {
+  activeSection = signal<string>('primaryColor');
+
+  selectSection(section: string) {
+    this.activeSection.set(section);
+    const el = document.getElementById(section);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}

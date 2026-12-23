@@ -18,27 +18,42 @@
 <div class="page-menu">
   <nav>
     <li>
-      <a href="/color#primaryColor" aria-label="Primary Color">
+      <a [class.active-link]="activeSection() === 'primaryColor'"
+         (click)="selectSection('primaryColor')"
+         role="menu"
+         aria-label="Primary Color">
         Primary Color
       </a>
     </li>
     <li>
-      <a href="/color#secondaryColor" aria-label="Secondary Color">
+      <a [class.active-link]="activeSection() === 'secondaryColor'"
+         (click)="selectSection('secondaryColor')"
+         role="menu"
+         aria-label="Secondary Color">
         Secondary Color
       </a>
     </li>
     <li>
-      <a href="/color#tertiaryColor" aria-label="Tertiary Color">
+      <a [class.active-link]="activeSection() === 'tertiaryColor'"
+         (click)="selectSection('tertiaryColor')"
+         role="menu"
+         aria-label="Tertiary Color">
         Tertiary Color
       </a>
     </li>
     <li>
-      <a href="/color#colorPalette" aria-label="Color Palette">
+      <a [class.active-link]="activeSection() === 'colorPalette'"
+         (click)="selectSection('colorPalette')"
+         role="menu"
+         aria-label="Color Palette">
         Color Palette
       </a>
     </li>
     <li>
-      <a href="/color#surfacePalette" aria-label="Surface Palette">
+      <a [class.active-link]="activeSection() === 'surfacePalette'"
+         (click)="selectSection('surfacePalette')"
+         role="menu"
+         aria-label="Surface Palette">
         Surface Palette
       </a>
     </li>

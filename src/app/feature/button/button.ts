@@ -4,18 +4,9 @@ import { ButtonPrimaryDemo } from './button-primary-demo/button-primary-demo';
 import { ButtonSecondaryDemo } from './button-secondary-demo/button-secondary-demo';
 import { ButtonTertiaryDemo } from './button-tertiary-demo/button-tertiary-demo';
 import { AboutButtonDemo } from './about-button-demo/about-button-demo';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [
-    Section,
-    ButtonPrimaryDemo,
-    ButtonSecondaryDemo,
-    ButtonTertiaryDemo,
-    AboutButtonDemo,
-    RouterLink,
-    RouterLinkActive,
-  ],
+  imports: [Section, ButtonPrimaryDemo, ButtonSecondaryDemo, ButtonTertiaryDemo, AboutButtonDemo],
   selector: 'prb-button',
   styleUrl: './button.scss',
   templateUrl: './button.html',
