@@ -82,32 +82,35 @@
             [pill]="true"
             [disabled]="isDisabled()"
             (click)="clearDate()"
-          >Clear</button-secondary>
+          >Clear
+          </button-secondary>
         </div>
       </div>
     </card-body>
   </card-container>
 
   @if (calendarMode() === 'single') {
-    <h1>Single Date Mode</h1>
+    <h1 class="center">Single Date Mode</h1>
     <prb-calender-with-blocking
       [mode]="'single'"
       [(selectedDate)]="selectedDate"
       [disableWeekends]="disableWeekends()"
-      [holidays]="holidays" />
-    <p>
+      [holidays]="holidays"
+      class="center" />
+    <p class="center">
       Selected Date:&nbsp;<span class="text-result">{{ selectedDate() | date }}</span>
     </p>
   }
 
   @if (calendarMode() === 'range') {
-    <h1>Date Range Mode</h1>
+    <h1 class="center">Date Range Mode</h1>
     <prb-calender-with-blocking
       [mode]="'range'"
       [(selectedRange)]="selectedDateRange"
       [disableWeekends]="disableWeekends()"
-      [holidays]="holidays" />
-    <p>
+      [holidays]="holidays"
+      class="center" />
+    <p class="center">
       Selected Date Range - Start:&nbsp;<span class="text-result">{{ selectedDateRange()[0] | date }}</span>
       &nbsp;&nbsp;End:&nbsp;<span class="text-result">{{ selectedDateRange()[1] | date }}</span>
     </p>

@@ -62,24 +62,25 @@
             [pill]="true"
             [disabled]="isDisabled()"
             (click)="clearDate()"
-          >Clear</button-secondary>
+          >Clear
+          </button-secondary>
         </div>
       </div>
     </card-body>
   </card-container>
 
   @if (calendarMode() === 'single') {
-    <h1> Single Date Mode </h1>
-    <prb-calendar [mode]="'single'" [(selectedDate)]="singleDate" />
-    <p>
+    <h1 class="center"> Single Date Mode </h1>
+    <prb-calendar [mode]="'single'" [(selectedDate)]="singleDate" class="center" />
+    <p class="center">
       Selected Date:&nbsp;<span class="text-result">{{ singleDate() | date }}</span>
     </p>
   }
 
   @if (calendarMode() === 'range') {
-    <h1>Date Range Mode</h1>
-    <prb-calendar [mode]="'range'" [(selectedRange)]="dateRange" />
-    <p>
+    <h1 class="center">Date Range Mode</h1>
+    <prb-calendar [mode]="'range'" [(selectedRange)]="dateRange" class="center" />
+    <p class="center">
       Selected Date Range - Start:&nbsp;<span class="text-result">{{ dateRange().startDate | date }}</span>
       &nbsp;&nbsp;End:&nbsp;<span class="text-result">{{ dateRange().endDate | date }}</span>
     </p>
