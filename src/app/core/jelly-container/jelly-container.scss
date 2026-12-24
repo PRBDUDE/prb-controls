@@ -4,7 +4,8 @@
   color: inherit;
   background: transparent;
   margin: 1em auto;
-  width: max(700px, 45vw);
+  width: var(--content-width);
+  //width: max(700px, 45vw);
 }
 
 @media screen and (max-width: 1324px) {

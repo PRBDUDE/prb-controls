@@ -66,13 +66,13 @@
             [(ngModel)]="disabled"
             [label]="'Disabled'" />
           <p>
-          <button-secondary
-            [size]="'small'"
-            [pill]="true"
-            [disabled]="isDisabled()"
-            (click)="clearStarRating()"
-          >Clear
-          </button-secondary>
+            <button-secondary
+              [size]="'small'"
+              [pill]="true"
+              [disabled]="isDisabled()"
+              (click)="clearStarRating()"
+            >Clear
+            </button-secondary>
           </p>
         </div>
       </div>
@@ -81,18 +81,20 @@
   @if (selectedStarCount() === -1) {
     <prb-star-rating
       [(rating)]=selectedRating
-      [disabled]="disabled()" />
+      [disabled]="disabled()"
+      class="center" />
 
   } @else {
-    <p>
+    <p class="center">
       maxStars is set to {{ selectedStarCount() }}
     </p>
     <prb-star-rating
       [(rating)]=selectedRating
       [disabled]="disabled()"
-      [maxStars]="selectedStarCount()" />
+      [maxStars]="selectedStarCount()"
+      class="center" />
   }
-  <p>
+  <p class="center">
     Selected Rating:&nbsp;<span class="text-result">{{ selectedRating }}</span>
   </p>
 </jelly-container>
